@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class DBconnection {
     private static final String URL = "jdbc:mysql://localhost:3306/my_restaurant";
     private static final String USERNAME = "root";
-    private static final String PASSWORD = "Root@1234";
+    private static final String PASSWORD = "Your_pass";
 
     // Runs once, when the class is first used
     static {
