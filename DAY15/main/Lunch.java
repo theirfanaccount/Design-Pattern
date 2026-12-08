@@ -1,0 +1,44 @@
+
+package com.irfan.main;
+
+import java.sql.SQLException;
+import java.util.Scanner;
+
+import com.irfan.DAOimp.RestaurantDAOImp;
+import com.irfan.DAOimp.UserDAOImp1;
+import com.irfan.operation.RestaurantOperation;
+import com.irfan.operation.UserOperation;
+import com.irfan.utility.InputHelper;
+
+// Business Class
+public class Lunch {
+
+	public static void main(String[] args) {
+		try (Scanner scan = new Scanner(System.in)) {
+
+			InputHelper in = new InputHelper(scan);
+			UserOperation userOperation = new UserOperation(in, new UserDAOImp1());
+			RestaurantOperation restaurantOperation = new RestaurantOperation(in, new RestaurantDAOImp());
+
+			boolean running = true;
+			while (running) {
+				System.out.println("\n===== SELECT TABLE =====");
+				System.out.println("1. User\n2. Restaurant\n0. Exit");
+
+				try {
+					switch (in.readInt("Enter the Choice:")) {
+					case 1: userOperation.start();       break;
+					case 2: restaurantOperation.start(); break;
+					case 0: running = false;             break;
+					default:
+						System.out.println("Please Enter Right Choice");
+					}
+				} catch (SQLException e) {
+					// a database error should not close the whole program
+					e.printStackTrace();
+				}
+			}
+			System.out.println("Bye!");
+		}
+	}
+}
